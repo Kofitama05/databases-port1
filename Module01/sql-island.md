@@ -25,5 +25,5 @@ Query: An instruction written in SQL to retrieve or change information in a data
 I was surprised that searching for butcher and Butcher could produce different results because the values were treated as case-sensitive in the game.
 
 ## Progress screenshot
-Add your screenshot to this folder and link it here, for example:
-`![SQL Island progress](sql-island-progress.png)`
+
+![alt text](sql_island_certificate.png)

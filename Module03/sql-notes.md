@@ -1,4 +1,5 @@
 ## The Six Clauses and the Plan
+## Task 1
 Relational algebra is a procedural query language. It tells the database how to retrieve data, not just what you want.
 Selection (σ) -  filters rows based on a condition. It's the relational algebra equivalent of a WHERE clause.
 Projection (π) - Projection selects specific columns from a relation and drops the rest. It's how you trim a table down to only the attributes you care about.
@@ -264,7 +265,7 @@ Parameters are intended for values, not table or column names. If identifiers mu
 
 **Conclusion:** Use bound parameters for user-supplied values instead of manually escaping or filtering characters.
 
-Task 4: One query, from algebra to plan
+## Task 4: One query, from algebra to plan
 
 1. SQL query
 

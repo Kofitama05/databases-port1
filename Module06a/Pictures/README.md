@@ -1,0 +1,2 @@
+# Pictures for Module 6a
+![alt text](T2_Parquet_Check.png.png) ![alt text](T3_Race_Results.png.png) ![alt text](T4_Execution_Plan.png.png) ![alt text](T5_Boundary_Results.png.png) ![alt text](T7_Zstd_Results.png.png) ![alt text](T1_History_Rows.png.png)

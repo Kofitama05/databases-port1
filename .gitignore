@@ -18,3 +18,15 @@ __pycache__/
 
 # Generated telemetry CSV
 Module01/telemetry.csv
+
+# Module 6a generated local analytics artefacts
+Module06a/*.db
+Module06a/*.csv
+Module06a/*.parquet
+
+# Module 6b generated local persistence artefacts
+Module06b/*.db
+Module06b/sessions*
+Module06b/*.bak
+Module06b/*.dat
+Module06b/*.dir

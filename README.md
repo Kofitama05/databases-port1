@@ -22,6 +22,10 @@ My personal profile and expectations, you can find [here](Module01/README.md#tas
 - [Module 2: Hardware and Basic Electronics — example](Module02/README.md),
   [Reflection 2](Reflections/ref02.md), [Reflection 3](Reflections/ref03.md)
 - ...
+- [Module 6a: The Analytical Engine (DuckDB)](Module06a/README.md),
+  [Reflection 6a](Reflections/ref06a.md)
+- [Module 6b: Polyglot Persistence & the Decision](Module06b/README.md),
+  [Reflection 6b](Reflections/ref06b.md)
 
 ## Miscellanious
 

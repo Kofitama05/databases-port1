@@ -1,61 +1,177 @@
-# Module 2
-
-> **Example module** from the IoT introduction class. Adjust the headings and tasks to match your actual course content.
-
-We are going to show here notes for Task 1, 2, 3, 4, and 5 to prove
+# Module 2 — Data Contracts & Reading Legacy Schemas (ERD Audits)
 
 ## Learning Goals
 
-> Copy the module's learning goals from the course workbook. Keep the `LG1`, `LG2`, … IDs and a one-word keyword; under each goal, link to the task that proves it.
-
 <a id="lg1"></a>
-### LG1 — `<keyword>`
+### LG1 — ER/EER Modelling
 
-<copy the goal here>
+Reconstruct an ER/EER model (entities, attributes, keys, relationships, cardinalities) from an undocumented SQL schema.
 
-**Evidence:** [Task 1](#task-1)
+**Evidence:**
+- [ER audit and reconstructed entities](er-audit.md)
+- [Study log: ER modelling concepts](study-log.md)
+- [One-to-one relationship: Machine and Nameplate](pictures/One-to-one%20(11)%20Machine%20and%20Nameplate.jpg)
+- [One-to-many relationship: Machine and Sensor](pictures/One-to-many%20(1N)%20Machine%20and%20Sensor.jpg)
+- [Many-to-many relationship: WorkOrder and Part](pictures/Many-to-many%20(MN)%20WorkOrder%20and%20Part.jpg)
 
 <a id="lg2"></a>
-### LG2 — `<keyword>`
+### LG2 — Data Integrity
 
-<copy the goal here>
+Identify integrity defects — missing foreign keys, orphan rows, redundant data, normalization violations — with queries, not intuition.
 
-**Evidence:** [Task 2](#task-2)
+**Evidence:**
+- [Legacy database audit, SQL queries and results](er-audit.md)
+- [Original legacy schema](legacy.sql)
+- [Repaired schema](repaired-schema.sql)
 
 <a id="lg3"></a>
-### LG3 — `<keyword>`
+### LG3 — Keys and Relationships
 
-<copy the goal here>
+Distinguish an entity relationship from an attribute, and a surrogate key from a natural key, and justify the choice.
 
-**Evidence:** [Task 3](#task-3)
+**Evidence:**
+- [Study log: entities, attributes, relationships and keys](study-log.md)
+- [ER audit and relationship analysis](er-audit.md)
+
+<a id="lg4"></a>
+### LG4 — Code-First Data Contract
+
+Express a schema as a code-first data contract (Pydantic / SQLAlchemy) that an application can enforce.
+
+**Evidence:**
+- [Pydantic and SQLAlchemy implementation](contract.py)
+- [Generated repaired database schema](repaired-schema.sql)
+- [Constraint decisions and explanations](er-audit.md)
+
+<a id="lg5"></a>
+### LG5 — Business Requirements
+
+Write the requirements the schema forgot: the business rules nobody encoded.
+
+**Evidence:**
+- [Legacy database audit](er-audit.md)
+
+*Further evidence is needed to document the business rules explicitly.*
+
+---
+
+<a id="task-a"></a>
+## Task A — Study: From Rows to Meaning
+
+I studied the basic ER modelling concepts, including entities, attributes, relationships, natural keys, surrogate keys and cardinality.
+
+I also explored the differences between one-to-one, one-to-many and many-to-many relationships.
+
+**Evidence:**
+- [Study log](study-log.md)
+- [ER examples](er-examples.md)
+
+## Task B — From Words to Sketch
+
+I explored the three main relationship types through practical examples:
+
+1. One-to-one: one machine has one nameplate.
+2. One-to-many: one machine can have many sensors.
+3. Many-to-many: work orders can use several parts, and parts can be used in several work orders.
+
+**Evidence:**
+- [One-to-one diagram](pictures/One-to-one%20(11)%20Machine%20and%20Nameplate.jpg)
+- [One-to-many diagram](pictures/One-to-many%20(1N)%20Machine%20and%20Sensor.jpg)
+- [Many-to-many diagram](pictures/Many-to-many%20(MN)%20WorkOrder%20and%20Part.jpg)
+- [ER examples](er-examples.md)
+
+## Task C — Explain and Share with Another Pod
+
+*Pod discussion and agreed-learning evidence still needs to be added to the study log.*
+
+**Evidence:** [Study log](study-log.md)
+
+---
 
 <a id="task-1"></a>
-## Task 1 — `<short title>`
+## Task 1 — Reconstruct the ER Model
 
-**Proves:** [LG1](#lg1)
+I inspected the legacy maintenance database and identified the main entities:
 
-This task was executed by myself.
+- Machine
+- Part
+- MaintenanceJob
+- Technician
 
-<a id="task-2"></a>
-## Task 2 — `<short title>`
+I identified their attributes and examined the intended relationships:
 
-**Proves:** [LG2](#lg2)
+- Machine to MaintenanceJob: one-to-many.
+- Technician to MaintenanceJob: one-to-many.
+- MaintenanceJob to Part: many-to-many.
 
-This task was executed by my partner. The implementation was about ...
-It is [here](https://github.com/partner/iot-portfolio/Module02/README.md#task-2).
+I used SQL queries to examine the number of maintenance jobs associated with each machine and technician. The results also revealed that maintenance job 3 refers to `cnc-05`, which does not exist in the machine table.
 
-<a id="task-3"></a>
-## Task 3 — `<short title>`
+**Evidence:** [ER audit](er-audit.md)
 
-**Proves:** [LG3](#lg3)
+## Task 2 — Find the Integrity Defects with Queries
 
-...
+I used SQL queries to investigate five integrity defects in the legacy database.
 
-## Reflection 2
+| Defect | Finding |
+|---|---|
+| Orphan maintenance jobs | Job 3 refers to a machine that does not exist. |
+| Duplicate natural keys | Part number `P-1003` appears twice. |
+| Incorrect data type | `unit_price` is stored as TEXT instead of a numeric type. |
+| Invalid installation date | `RANDOM-NAME` has `unknown` instead of a valid date. |
+| Many-to-many list problem | Job 1 contains two part numbers in one column and disappears in a direct join. |
+
+These problems can cause unreliable maintenance records, incorrect inventory reports, inaccurate price comparisons and incomplete relationships between jobs and parts.
+
+**Evidence:** [SQL queries, results, interpretations and repair ideas](er-audit.md)
+
+## Task 3 — Write the Data Contract in Code
+
+I created a code-first data contract using Pydantic and SQLAlchemy.
+
+The Pydantic models validate application data, including machine IDs, serial numbers and dates.
+
+The SQLAlchemy schema enforces database constraints, including:
+
+- Primary keys for machines, parts and maintenance jobs.
+- A unique constraint on machine serial numbers.
+- Foreign keys connecting maintenance jobs to machines.
+- A composite primary key and foreign keys in the `job_part` junction table.
+- A numeric data type for unit prices.
+- Required fields using `nullable=False`.
+
+The `job_part` junction table resolves the many-to-many relationship and avoids storing multiple part numbers in one column.
+
+I also generated the corrected DDL from the Python contract.
+
+**Evidence:**
+- [contract.py](contract.py)
+- [Generated repaired schema](repaired-schema.sql)
+- [Constraint decisions](er-audit.md)
+
+---
+
+## Additional Exploration — Stretcher Tasks
+
+### Task 4 — Model Inheritance
+
+**Evidence:** [Inheritance exploration](inheritance.md)
+
+### Task 5 — Mermaid ER Diagrams
+
+**Evidence:** [Mermaid ER diagram lab](mermaid-lab.md)
+
+---
+
+## Reflection
+
+My personal reflection on the module is available here:
 
 [Reflection 2](../Reflections/ref02.md)
 
-If the module is longer than 1 week, you might have several reflections within it. If not, delete this and the following.
+---
 
-## Reflection 3
-[Reflection 3](../Reflections/ref03.md)
+## Main Learning Outcome
+
+Module 2 helped me understand how to reconstruct a database model from an existing schema, identify integrity problems using SQL queries and improve the design through a code-first data contract.
+
+I learned that a database should not rely only on the application to maintain correct data. Primary keys, foreign keys, unique constraints, appropriate data types and junction tables are important for maintaining data integrity.

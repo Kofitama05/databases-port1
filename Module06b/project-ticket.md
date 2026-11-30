@@ -1,0 +1,5 @@
+## Aircraft Performance Analytics
+
+An aircraft maintenance engineer needs to identify aircraft engines showing signs of performance deterioration before a failure occurs. This project will analyse engine operating conditions and sensor measurements to identify unusual temperature and pressure trends, investigate possible performance deterioration, examine fuel-related indicators where the dataset provides suitable measurements, and estimate remaining useful life to support maintenance planning. 
+
+The first database query will identify which engine units show abnormal performance trends or warning signs that may require maintenance. The project will use the publicly available NASA C-MAPSS Turbofan Engine Degradation dataset, which contains simulated engine operating cycles and sensor measurements. The dataset will be imported into the database so that the analysis can be repeated and verified
