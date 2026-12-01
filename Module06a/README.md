@@ -6,45 +6,39 @@ The main objective was to move analytical reporting out of the operational datab
 
 ## Learning Goals
 
-<a id="lg1"></a>
 ### LG1 — `reproducibility`
 
 Move a table out of SQLite into Parquet reproducibly, from a script.
 
-**Evidence:** [Task 1 — Build the History](#task-build-the-history) and [Task 2 — Convert to Parquet](#task-convert-to-parquet)
+**Evidence:** [Task 1 — Build the History](#task-1--build-the-history) and [Task 2 — Convert to Parquet](#task-2--convert-to-parquet)
 
-<a id="lg2"></a>
 ### LG2 — `performance`
 
 Run the same aggregate in SQLite and DuckDB and report the difference honestly using interleaved runs and the median.
 
-**Evidence:** [Task 3 — The Race](#task-the-race)
+**Evidence:** [Task 3 — The Race](#task-3--the-race-sqlite-vs-duckdb)
 
-<a id="lg3"></a>
 ### LG3 — `execution-plan`
 
 Read `EXPLAIN ANALYZE` and name the operator and row count that dominate.
 
-**Evidence:** [Task 4 — The Plan](#task-the-plan)
+**Evidence:** [Task 4 — The Plan](#task-4--the-plan-explain-analyze)
 
-<a id="lg4"></a>
 ### LG4 — `boundary`
 
 State, with a number, where DuckDB is the wrong engine.
 
-**Evidence:** [Task 5 — The Boundary](#task-the-boundary)
+**Evidence:** [Task 5 — The Boundary](#task-5--the-boundary-where-duckdb-is-the-wrong-engine)
 
-<a id="lg5"></a>
 ### LG5 — `freshness`
 
 Recommend what moves to the analytical copy and how that copy stays fresh.
 
-**Evidence:** [Task 6 — The Decision](#task-the-decision) and [Task 7 — Zstd Compression Homework](#task-zstd-compression-homework)
+**Evidence:** [Task 6 — The Decision](#task-6--the-decision-memo-to-lea-and-yasmin) and [Task 7 — Zstd Compression Homework](#task-7--zstd-compression-homework)
 
-<a id="task-build-the-history"></a>
 ## Task 1 — Build the History
 
-**Proves:** [LG1](#lg1)
+**Proves:** [LG1](#lg1--reproducibility)
 
 **What I did**
 
@@ -69,12 +63,11 @@ This produced a two-million-row historical dataset for the analytical experiment
 
 - [History row count](Pictures/T1_History_Rows.png)
 - [Preparation script](prepare.py)
-- [DuckDB notes][def]
+- DuckDB notes
 
-<a id="task-convert-to-parquet"></a>
 ## Task 2 — Convert to Parquet
 
-**Proves:** [LG1](#lg1)
+**Proves:** [LG1](#lg1--reproducibility)
 
 **What I did**
 
@@ -101,12 +94,11 @@ Parquet stores data in columns rather than complete rows. This allows DuckDB to 
 
 - [Parquet conversion and result checks](Pictures/T2_Parquet_Check.png)
 - [Parquet conversion script](to_parquet.py)
-- [DuckDB notes][def]
+- DuckDB notes
 
-<a id="task-the-race"></a>
 ## Task 3 — The Race (SQLite vs. DuckDB)
 
-**Proves:** [LG2](#lg2)
+**Proves:** [LG2](#lg2--performance)
 
 **What I did**
 
@@ -136,12 +128,11 @@ These results apply to my dataset, machine and test conditions. They should not 
 
 - [Race benchmark results](Pictures/T3_Race_Results.png)
 - [Benchmark script](race.py)
-- [DuckDB notes][def]
+- DuckDB notes
 
-<a id="task-the-plan"></a>
 ## Task 4 — The Plan (EXPLAIN ANALYZE)
 
-**Proves:** [LG3](#lg3)
+**Proves:** [LG3](#lg3--execution-plan)
 
 **What I did**
 
@@ -173,12 +164,11 @@ This helped me understand why columnar storage is useful for analytical queries:
 
 - [Execution plan](Pictures/T4_Execution_Plan.png)
 - [Execution-plan script](plan.py)
-- [DuckDB notes][def]
+- DuckDB notes
 
-<a id="task-the-boundary"></a>
 ## Task 5 — The Boundary (Where DuckDB Is the Wrong Engine)
 
-**Proves:** [LG4](#lg4)
+**Proves:** [LG4](#lg4--boundary)
 
 **What I did**
 
@@ -203,12 +193,11 @@ SQLite is more suitable for operational workloads that frequently insert, update
 
 - [Boundary test results](Pictures/T5_Boundary_Results.png)
 - [Boundary experiment script](boundary.py)
-- [DuckDB notes][def]
+- DuckDB notes
 
-<a id="task-the-decision"></a>
 ## Task 6 — The Decision (Memo to Lea and Yasmin)
 
-**Proves:** [LG5](#lg5)
+**Proves:** [LG5](#lg5--freshness)
 
 **What I did**
 
@@ -237,12 +226,11 @@ I also concluded that frequent individual writes and lookups should remain in SQ
 **Evidence:**
 
 - [Decision memo](decision-memo.md)
-- [DuckDB notes][def]
+- DuckDB notes
 
-<a id="task-zstd-compression-homework"></a>
 ## Task 7 — Zstd Compression Homework
 
-**Proves:** [LG5](#lg5)
+**Proves:** [LG5](#lg5--freshness)
 
 **What I did**
 
@@ -268,10 +256,8 @@ This demonstrated that compression can reduce storage requirements without chang
 
 - [Zstd compression results](Pictures/T7_Zstd_Results.png)
 - [Compression script](compress.py)
-- [DuckDB notes][def]
+- DuckDB notes
 
 ## Reflection 6a
 
 [Module 6a Reflection](../Reflections/ref06a.md)
-
-[def]: duckdb-notes.md

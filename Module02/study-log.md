@@ -24,6 +24,28 @@ Natural keys are attributes or combinations of attributes that already exist in 
 
 Surrogate keys, conversely, are artificial identifiers, typically auto-generated numbers or globally unique identifiers, created solely to uniquely identify records.(https://www.baeldung.com/sql/keys-natural-vs-surrogate)
 
+## Primary Keys and Foreign Keys
+
+A primary key (PK) uniquely identifies each record in a table.
+It must contain unique values and cannot be NULL.
+
+A foreign key (FK) connects one table to another by referencing
+a primary key or another unique key.
+
+### Application to the Legacy Database
+
+The legacy database has problems because the machine and maintenance
+job tables do not have proper primary keys.
+
+A better design would introduce:
+- `machine_id` as the primary key of the machine table.
+- `job_id` as the primary key of the maintenance job table.
+- `machine_id` in the maintenance job table as a foreign key
+  referencing the machine table.
+
+This would make relationships more reliable and prevent maintenance
+jobs from referring to machines that do not exist.
+
 ##  Cardinality
 
 ### One-to-One (1:1)
@@ -60,3 +82,15 @@ I found the following problems:
 
 This exercise helped me understand why database constraints, primary keys,
 foreign keys and normalization are important.
+
+## Pod Discussion Notes
+
+My pod helped me understand cardinality, entities and inheritance. I explained the 1NF example with two part numbers in one field. The join test made it easier to see the problem because it missed the job with two parts.
+
+Explaining the Sensor Example
+
+I would show the sensor example first. The key is on the sensor side because each sensor belongs to one machine.
+
+Discussion Question About Inheritance
+
+I would ask the other pod how they would enforce the rule that each machine has exactly one subtype.

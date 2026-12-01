@@ -1,34 +1,36 @@
-# Personal Portfolio for the IoT/MCU class <at university/school>
-My personal portfolio for the Databases class at HSBI (Hochschule Bielefeld). Everything I do in this class — module tasks, measurements, queries, and reflections — is documented here, with links to my pod mates' work where we split tasks
+# HSBI Databases Portfolio
 
-Author:   Felix Kofie Tamakloe
+My personal portfolio for the Databases course at HSBI (Hochschule Bielefeld).
 
-My partner is Sandali Tharushika Munasingha Basnayaka Mudiyanselage, Ali Al Rubaye
-[portfolio link](https://github.com/partner/iot-portfolio)
+This repository documents my learning journey throughout the course. It contains module tasks, database exercises, SQL queries, practical work, results, evidence, and personal reflections.
 
-In my team for the final project, I also had the following members:
-- <replace these pointy brackets with their full name>, [portfolio link](https://github.com/partner/iot-portfolio)
-- <replace these pointy brackets with their full name>, [portfolio link](https://github.com/partner/iot-portfolio)
+The portfolio covers database concepts and practical work using tools and technologies such as SQLite, PostgreSQL, DuckDB, SQL, and Python.
 
-Our team final project repository is [here](https://github.com/somewhere/final-iot-project)
+**Author:** Felix Kofie Tamakloe  
+**Course:** HSBI Databases  
+**University:** Hochschule Bielefeld (HSBI)
 
-My personal profile and expectations, you can find [here](Module01/README.md#task-personal-profile).
+## Pod Partners
+- [Ali Al Rubaye – Databases Portfolio](https://github.com/AliAlRubaye12/databases-portfolio)
+- [Sandali Tharushika Munasingha Basnayaka Mudiyanselage – Databases Portfolio](https://github.com/SANDYstm/databases-portfolio)
 
 ## Table of Contents
+### Course Preparation
+- [PreStudy](PreStudy/)
 
-- [Pre-study (optional)](PreStudy/README.md)
-- [Module 1: IoT Introduction — example](Module01/README.md), 
-  [Reflection 1](Reflections/ref01.md)
-- [Module 2: Hardware and Basic Electronics — example](Module02/README.md),
-  [Reflection 2](Reflections/ref02.md), [Reflection 3](Reflections/ref03.md)
-- ...
-- [Module 6a: The Analytical Engine (DuckDB)](Module06a/README.md),
-  [Reflection 6a](Reflections/ref06a.md)
-- [Module 6b: Polyglot Persistence & the Decision](Module06b/README.md),
-  [Reflection 6b](Reflections/ref06b.md)
+### Database Modules
+- [Module 01 – Introduction to Databases](Module01/README.md)
+- [Module 02 – Data Modelling and Schema Design](Module02/README.md)
+- [Module 03 – SQL and Querying](Module03/README.md)
+- [Module 04 – Database Integrity](Module04/README.md)
+- [Module 05 – Normalization and Denormalization](Module05/README.md)
+- [Module 06a – Analytical Databases with DuckDB](Module06a/README.md)
+- [Module 06b – Choosing the Shape and the Engine](Module06b/README.md)
 
-## Miscellanious
+### Reflections
+- [All Module Reflections](Reflections/)
 
-- [Hardware in my/our possession](Hardware/README.md)
-
-
+### Additional Resources
+- [Hardware Inventory](Hardware/)
+- [Source Code](src/)
+- [Instructor Modules and Reference Materials](instructor%20modules/)
